@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-entry="@@ENTRY@@" data-card="rain">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f2e9">
+<meta name="description" content="Motion Postcards · 六个可以用手指触碰的片刻，六张离线动效明信片。">
+<title>Motion Postcards 02 · 动效明信片</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div class="sheet">
+<header class="mast">
+  <div class="brand">
+  <svg class="emblem" viewBox="0 0 46 39" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+    <g transform="rotate(-10 23 20)"><rect x="6" y="7.7" width="34" height="24" rx="2.6"/>
+    <path d="M6 10 23 23 40 10M6 30l11-11M40 30 29 19"/></g><path d="M0 12h9M2 17h8M6 22h4"/></svg>
+  <strong>Motion Postcards</strong><i>动效明信片</i>
+  </div>
+  <nav aria-label="工具">
+    <button class="tool" id="motion"><i aria-hidden="true" id="motion-icon"></i><span id="motion-label">暂停动效</span></button>
+    <button class="tool" id="about" aria-label="动效拆解" aria-haspopup="dialog"><i data-icon="code"></i><span>动效拆解</span></button>
+  </nav>
+</header>
+<main>
+  <div class="album">
+    <div class="nameplate">
+      <div class="datum">
+        <span id="issue">04 / 06</span>
+        <span id="moment"></span>
+      </div>
+      <h1 id="title" aria-live="polite">雨夜拉面店</h1>
+      <p id="english" lang="en"></p>
+    </div>
+    <section class="picture" aria-label="互动明信片">
+      <div id="matte">
+        <div id="stage">
+          <canvas id="post" width="1500" height="1000" tabindex="0" aria-describedby="instruction">请在支持 Canvas 的浏览器里打开这张明信片。</canvas>
+          <div id="veil">正在冲印…</div>
+          <div id="wipe-cursor" hidden></div>
+        </div>
+        <div class="mat-caption"><span id="note"></span>
+          <div class="postmark" aria-hidden="true">
+            <svg viewBox="0 0 142 36" fill="none" stroke="currentColor" stroke-width="1.15">
+              <path d="M0 11q13-6 25 0t25 0t25 0t25 0M0 16q13-6 25 0t25 0t25 0t25 0M0 21q13-6 25 0t25 0t25 0t25 0M0 26q13-6 25 0t25 0t25 0t25 0"/>
+              <circle cx="119" cy="18" r="16.5"/><circle cx="119" cy="18" r="13"/><path d="m119 9 2 6 6 .2-5 4 1.6 6-4.6-4-5.5 4 2.5-6-5-4 6-.2Z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="details">
+      <div class="how">
+        <p id="instruction"></p>
+        <div id="single"><button class="primary" id="action"></button></div>
+        <div id="dial" hidden>
+          <div class="times"><span>日落</span><output id="dial-time" for="hour">17:42</output><span>蓝调</span></div>
+          <input id="hour" aria-label="从日落到蓝调时刻" type="range" min="0" max="100" value="16">
+        </div>
+      </div>
+      <div id="vinyl-tools" hidden>
+        <div class="picker" role="group" aria-label="选择唱片曲目">
+          <button data-track="0" aria-label="A1 雨后街角">A1</button><button data-track="1" aria-label="A2 蓝色月台">A2</button><button data-track="2" aria-label="B1 四月来信">B1</button>
+        </div>
+        <button id="listen" aria-pressed="false" class="textbtn"></button>
+      </div>
+      <div class="savebar">
+        <button class="textbtn" id="save"><i data-icon="save"></i><span>存为图片</span></button>
+        <button class="textbtn" title="下载这张可以离线互动的 HTML" id="single-keep"><i data-icon="closeLetter"></i><span>存互动卡</span></button>
+        <button class="textbtn" id="reset"><i data-icon="reset"></i><span>重新开始</span></button>
+      </div>
+    </section>
+  </div>
+  <section class="index" aria-label="画廊">
+    <div class="shelf-head"><span class="caps">COLLECTION <em>02</em></span><span class="rule"></span><span id="shelf-text">六个可触摸的片刻</span></div>
+    <div class="shelf"><button class="circle" id="prev" aria-label="上一张"><i data-icon="left"></i></button>
+      <div id="choices" role="group" aria-label="切换明信片"></div>
+      <button class="circle" id="next" aria-label="下一张"><i data-icon="right"></i></button>
+    </div>
+  </section>
+</main>
+<div role="status" aria-live="polite" id="toast" hidden></div>
+<dialog id="notes">
+  <header><span>动效拆解</span><button class="circle" id="close" aria-label="关闭"><i data-icon="close"></i></button></header>
+  <h2 id="method-title"></h2>
+  <p id="method"></p>
+  <div id="formula"></div>
+  <p class="small">全部图像与动效都在当前网页中运行。「存为图片」只生成一张静态 PNG；要把互动一起送出，请分享下载的 HTML 文件。无需账号，默认静音。</p>
+  <button id="keep" class="primary">保存这张互动卡</button>
+</dialog>
+<noscript>打开 JavaScript 后，就能轻触这些明信片。</noscript>
+</div>
+<script>
+'use strict';
+const scenes = {};
+@@SHARED@@
+@@SCENES@@
+@@APP@@
+</script>
+<!-- @@NOTICES@@ -->
+</body>
+</html>
